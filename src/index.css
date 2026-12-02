@@ -1,0 +1,31 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html { color-scheme: dark; }
+  body {
+    @apply bg-ink text-fg font-sans antialiased;
+    background-image:
+      radial-gradient(900px 400px at 85% -10%, rgba(16,185,129,.10), transparent 60%),
+      radial-gradient(700px 300px at -10% 110%, rgba(255,255,255,.04), transparent 60%);
+    background-attachment: fixed;
+    padding-top: env(safe-area-inset-top, 0px);
+  }
+  :focus-visible { @apply outline-none ring-2 ring-emerald-400 ring-offset-2 ring-offset-ink; }
+  button, a, [role='button'], select { @apply cursor-pointer; }
+  ::selection { background: rgba(16,185,129,.35); }
+}
+
+@layer components {
+  .card { @apply rounded-2xl border border-line bg-surface/80 backdrop-blur-sm; }
+  .label { @apply text-xs font-semibold uppercase tracking-[0.14em] text-muted; }
+  .input {
+    @apply w-full rounded-xl border border-line bg-raised px-3.5 py-2.5 text-sm text-fg
+           placeholder:text-muted/70 transition-colors focus:border-emerald-500;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
+}
