@@ -5,14 +5,16 @@ import { Card, CardHeader } from '@/components/ui/Card'
 import { EmptyState } from '@/components/ui/EmptyState'
 import { Button } from '@/components/ui/Button'
 import { greeting, longDate } from '@/lib/date'
+import { useAuth } from '@/lib/auth/AuthContext'
 
 /**
- * STAGE 1 — layout only. Every widget currently renders its honest empty state.
- * Stage 2 connects auth (name), Stage 3 connects the data for each widget.
- * No fake numbers are shown.
+ * Stage 2 — sapaan memakai profiles.display_name dari database.
+ * Widget data tetap menampilkan empty state jujur sampai Stage 3–4.
+ * Tidak ada angka palsu.
  */
 export default function Dashboard() {
-  const name = 'Atlet' // replaced by profiles.display_name in Stage 2
+  const { profile, user } = useAuth()
+  const name = profile?.display_name || user?.email?.split('@')[0] || 'Atlet'
   const days = ['S', 'S', 'R', 'K', 'J', 'S', 'M'] // Sen..Min
   return (
     <>
