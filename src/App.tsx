@@ -1,44 +1,48 @@
+import { lazy, Suspense } from 'react'
 import { BrowserRouter, Route, Routes } from 'react-router-dom'
 import { AppShell } from '@/components/layout/AppShell'
 import { RequireAuth } from '@/components/auth/RequireAuth'
+import { ListSkeleton } from '@/components/ui/Inputs'
 import { ToastProvider } from '@/components/ui/Toast'
 import { AuthProvider } from '@/lib/auth/AuthContext'
-import Analytics from '@/pages/Analytics'
 import Dashboard from '@/pages/Dashboard'
-import Habits from '@/pages/Habits'
-import Nutrition from '@/pages/Nutrition'
-import Recovery from '@/pages/Recovery'
-import Training from '@/pages/Training'
 import Login from '@/pages/Login'
-import Settings from '@/pages/Settings'
-import Upcoming from '@/pages/Upcoming'
+import NotFound from '@/pages/NotFound'
 
-const later = [
-  { path: 'ai-coach', title: 'AI Coach', stage: 5, summary: 'Alur manual: unduh laporan, minta saran AI eksternal, impor rekomendasi.' },
-  { path: 'data-center', title: 'Data Center', stage: 5, summary: 'Ekspor dan impor JSON/CSV dengan validasi dan deteksi duplikasi.' },
-]
+// Halaman berat (grafik, impor/ekspor) dimuat saat dibutuhkan agar bundel awal tetap kecil.
+const Training = lazy(() => import('@/pages/Training'))
+const Nutrition = lazy(() => import('@/pages/Nutrition'))
+const Recovery = lazy(() => import('@/pages/Recovery'))
+const Habits = lazy(() => import('@/pages/Habits'))
+const Analytics = lazy(() => import('@/pages/Analytics'))
+const AICoach = lazy(() => import('@/pages/AICoach'))
+const DataCenter = lazy(() => import('@/pages/DataCenter'))
+const Settings = lazy(() => import('@/pages/Settings'))
 
 export default function App() {
   return (
     <ToastProvider>
       <AuthProvider>
         <BrowserRouter>
-          <Routes>
-            <Route path="/login" element={<Login />} />
-            <Route element={<RequireAuth />}>
-              <Route element={<AppShell />}>
-                <Route index element={<Dashboard />} />
-                <Route path="training" element={<Training />} />
-                <Route path="nutrition" element={<Nutrition />} />
-                <Route path="recovery" element={<Recovery />} />
-                <Route path="habits" element={<Habits />} />
-                <Route path="analytics" element={<Analytics />} />
-                <Route path="settings" element={<Settings />} />
-                {later.map(({ path, ...p }) => <Route key={path} path={path} element={<Upcoming {...p} />} />)}
-                <Route path="*" element={<Upcoming title="Halaman tidak ditemukan" stage={1} summary="Gunakan navigasi untuk kembali." />} />
+          <Suspense fallback={<div className="p-6"><ListSkeleton /></div>}>
+            <Routes>
+              <Route path="/login" element={<Login />} />
+              <Route element={<RequireAuth />}>
+                <Route element={<AppShell />}>
+                  <Route index element={<Dashboard />} />
+                  <Route path="training" element={<Training />} />
+                  <Route path="nutrition" element={<Nutrition />} />
+                  <Route path="recovery" element={<Recovery />} />
+                  <Route path="habits" element={<Habits />} />
+                  <Route path="analytics" element={<Analytics />} />
+                  <Route path="ai-coach" element={<AICoach />} />
+                  <Route path="data-center" element={<DataCenter />} />
+                  <Route path="settings" element={<Settings />} />
+                  <Route path="*" element={<NotFound />} />
+                </Route>
               </Route>
-            </Route>
-          </Routes>
+            </Routes>
+          </Suspense>
         </BrowserRouter>
       </AuthProvider>
     </ToastProvider>
