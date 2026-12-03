@@ -1,5 +1,6 @@
 import { useEffect, useState, type ChangeEvent, type FormEvent } from 'react'
 import { AlertTriangle, LogOut, RefreshCw, Save, ShieldCheck, Trash2, User as UserIcon } from 'lucide-react'
+import { Link } from 'react-router-dom'
 import { PageHeader } from '@/components/layout/PageHeader'
 import { Button } from '@/components/ui/Button'
 import { Card, CardHeader } from '@/components/ui/Card'
@@ -142,7 +143,7 @@ export default function Settings() {
           <CardHeader icon={ShieldCheck} title="Privasi data" />
           <div className="space-y-3 text-sm text-muted">
             <p>Latihan, nutrisi, pemulihan, kebiasaan, dan rekomendasi disimpan di database dan dilindungi Row Level Security. Hanya akunmu yang bisa membacanya atau mengubahnya.</p>
-            <p>Ekspor JSON/CSV dan laporan lengkap tersedia di Data Center pada Stage 5.</p>
+            <p>Unduh salinan seluruh datamu kapan saja (JSON/CSV dan laporan lengkap) di <Link to="/data-center" className="text-emerald-400 underline underline-offset-2">Data Center</Link>. Sebelum menghapus akun, sebaiknya ekspor dulu.</p>
           </div>
         </Card>
 

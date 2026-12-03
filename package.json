@@ -1,13 +1,18 @@
 {
   "name": "ascend",
   "private": true,
-  "version": "0.1.0",
+  "version": "0.5.0",
   "type": "module",
   "scripts": {
     "dev": "vite",
     "build": "tsc -b && vite build",
     "preview": "vite preview",
-    "typecheck": "tsc -b --noEmit"
+    "typecheck": "tsc -b --noEmit",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "dev:e2e": "vite --mode e2e --port 5199 --host 127.0.0.1",
+    "test:e2e": "node tests/e2e/run-stage3.cjs && node tests/e2e/run-stage4.cjs && node tests/e2e/run-stage5.cjs",
+    "verify": "npm run typecheck && npm test && npm run build"
   },
   "dependencies": {
     "@supabase/supabase-js": "^2.120.0",
@@ -15,9 +20,9 @@
     "lucide-react": "^1.86.0",
     "react": "^18.3.1",
     "react-dom": "^18.3.1",
-    "react-router-dom": "^6.30.6",
+    "react-router-dom": "^7.18.7",
     "recharts": "^3.11.3",
-    "zod": "^3.25.76"
+    "zod": "^4.6.7"
   },
   "devDependencies": {
     "@electric-sql/pglite": "^0.6.1",
@@ -26,6 +31,7 @@
     "@types/react-dom": "^18.3.7",
     "@vitejs/plugin-react": "^4.7.0",
     "autoprefixer": "^10.7.1",
+    "playwright": "^1.65.2",
     "postcss": "^8.5.34",
     "tailwindcss": "^3.4.19",
     "typescript": "^5.9.3",

@@ -5,6 +5,7 @@ const BASE = process.env.BASE || 'http://127.0.0.1:5199'
 const OUT = process.env.OUT || '/tmp/e2e-shots'
 fs.mkdirSync(OUT, { recursive: true })
 let failed = 0
+const vis = async loc => { try { await loc.waitFor({ timeout: 5000 }); return true } catch { return false } }
 const ok = (c, m) => { console.log((c ? 'PASS ' : 'FAIL ') + m); if (!c) failed++ }
 
 ;(async () => {
@@ -125,13 +126,13 @@ const ok = (c, m) => { console.log((c ? 'PASS ' : 'FAIL ') + m); if (!c) failed+
   // error handling
   fs.writeFileSync('/tmp/e2e-bad.json', '{ bukan json')
   await page.setInputFiles('input[type=file]', '/tmp/e2e-bad.json')
-  ok(await page.getByText(/bukan JSON yang valid/).isVisible(), 'Error: JSON rusak ditolak dengan pesan jelas')
+  ok(await vis(page.getByText(/bukan JSON yang valid/)), 'Error: JSON rusak ditolak dengan pesan jelas')
   fs.writeFileSync('/tmp/e2e-bad.json', JSON.stringify({ hello: 'world' }))
   await page.setInputFiles('input[type=file]', '/tmp/e2e-bad.json')
-  ok(await page.getByText(/Tidak ada bagian data yang dikenali/).isVisible(), 'Error: struktur tidak dikenal ditolak')
+  ok(await vis(page.getByText(/Tidak ada bagian data yang dikenali/)), 'Error: struktur tidak dikenal ditolak')
   fs.writeFileSync('/tmp/e2e-bad.txt', 'x')
   await page.setInputFiles('input[type=file]', '/tmp/e2e-bad.txt')
-  ok(await page.getByText(/berekstensi .json/).isVisible(), 'Error: ekstensi salah ditolak')
+  ok(await vis(page.getByText(/berekstensi .json/)), 'Error: ekstensi salah ditolak')
 
   for (const [n, w, h] of [['tablet', 768, 1024], ['mobile', 390, 844]]) {
     await page.setViewportSize({ width: w, height: h })

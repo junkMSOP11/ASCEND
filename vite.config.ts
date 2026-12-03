@@ -11,5 +11,5 @@ export default defineConfig(({ mode }) => ({
       { find: '@', replacement: path.resolve(__dirname, 'src') },
     ],
   },
-  test: { include: ['src/**/*.test.ts', 'tests/**/*.test.ts'], environment: 'node' },
+  test: { include: ['src/**/*.test.ts', 'tests/**/*.test.ts'], testTimeout: 30000, environment: 'node' },
 }))

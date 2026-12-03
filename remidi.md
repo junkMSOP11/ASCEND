@@ -97,12 +97,15 @@ Ada dua cara. Pilih salah satu.
 
 ### Cara A — SQL Editor (paling cepat, tanpa instalasi tambahan)
 
-Jalankan keempat file **berurutan** di Supabase Dashboard → **SQL Editor** → **New query**. Untuk setiap file: buka file di editor lokal, salin seluruh isinya, tempel ke SQL Editor, klik **Run**.
+Jalankan kelima file **berurutan** di Supabase Dashboard → **SQL Editor** → **New query**. Untuk setiap file: buka file di editor lokal, salin seluruh isinya, tempel ke SQL Editor, klik **Run**.
 
 1. `supabase/migrations/20261202100000_core_schema.sql`
 2. `supabase/migrations/20261202100100_functions_triggers.sql`
 3. `supabase/migrations/20261202100200_rls_policies.sql`
 4. `supabase/migrations/20261202100300_seed_exercise_library.sql`
+5. `supabase/migrations/20261202100400_stage3_additions.sql` — kolom arsip exercise dan berat badan opsional (**wajib untuk Stage 3 ke atas**)
+
+> Sudah menjalankan empat migrasi sebelumnya? Cukup jalankan file nomor 5 saja. Dengan Cara B, `npx supabase db push` otomatis menjalankan yang belum pernah dijalankan.
 
 Setiap skrip harus selesai dengan "Success. No rows returned". Bila ada error, berhenti dan lihat bagian 8.
 
@@ -235,13 +238,13 @@ File `vercel.json` sudah berisi rewrite agar refresh di route seperti `/training
 | Panel "Supabase belum terhubung" | `.env.local` belum ada atau belum diisi | Isi file, lalu **restart** `npm run dev` (Vite hanya membaca env saat start). |
 | "Key yang terpasang adalah service_role/secret" | Key yang dipasang salah jenis | Ganti dengan anon / publishable key dari **API Keys**. |
 | "Profil belum termuat" di Settings | Trigger `handle_new_user` belum ada atau migrasi belum jalan | Jalankan ulang migrasi `20261202100100_functions_triggers.sql`, lalu periksa `verify_rls.sql`. Untuk user yang sudah terlanjur dibuat tanpa profil, buat barisnya manual di Table Editor dengan `id` = id user. |
-| Error `relation "public.profiles" does not exist` | Migrasi pertama belum dijalankan | Jalankan keempat migrasi berurutan. |
+| Error `relation "public.profiles" does not exist` | Migrasi pertama belum dijalankan | Jalankan kelima migrasi berurutan. |
 | Error `permission denied for function delete_my_account` | Grant belum dijalankan | Jalankan ulang `20261202100100_functions_triggers.sql` (bagian `grant`). |
 | Link konfirmasi email menuju localhost atau error "redirect" | Site URL / Redirect URLs belum diatur | Ikuti bagian 5.3. |
 | Email konfirmasi tidak datang | Spam, atau batas kirim email tercapai | Cek folder spam. Tunggu beberapa menit atau atur SMTP sendiri. |
 | Refresh di `/training` menampilkan 404 di Vercel | `vercel.json` belum ikut ter-push | Pastikan file ada di root repo, lalu push ulang. |
 | Hapus akun gagal: "Akun gagal dihapus" | Fungsi belum ada atau sesi kedaluwarsa | Masuk ulang lalu coba lagi. Periksa **Logs** di Supabase. |
-| Hapus custom exercise gagal (FK violation) | Exercise masih dipakai di riwayat set | Ini perilaku yang disengaja agar riwayat tidak rusak. Arsipkan atau pindahkan dulu. (Fitur ini dibangun di Stage 3.) |
+| Hapus custom exercise gagal (FK violation) | Exercise masih dipakai di riwayat set | Ini perilaku yang disengaja agar riwayat tidak rusak. Gunakan tombol **Arsipkan** di Training → Exercise; exercise terarsip disembunyikan tetapi riwayatnya utuh. |
 
 Lihat log error: Supabase Dashboard → **Logs** (Postgres, Auth, API). Di browser: buka DevTools → Console.
 
@@ -260,7 +263,7 @@ Lihat log error: Supabase Dashboard → **Logs** (Postgres, Auth, API). Di brows
 
 ## 10. Setelah semua di atas berhasil
 
-Kirim balik status berikut agar kita lanjut ke Stage 3 (Training, Nutrition, Recovery, Habits) dengan pengujian per modul:
+Stage 3–6 sudah dibangun. Setelah migrasi kelima dijalankan, uji alur berikut dengan akun nyata (checklist lengkap ada di README bagian *Uji manual setelah terhubung*):
 
 1. URL repo GitHub.
 2. Hasil `verify_rls.sql` (OK atau pesan error).
